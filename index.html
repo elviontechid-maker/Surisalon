@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suri Salon Spa — Luxury Hair & Beauty Sanctuary</title>
+    
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        suri: {
+                            cream: '#FDF8F7',
+                            blush: '#F6E8E6',
+                            petal: '#EAD2CF',
+                            mauve: '#B76E79',
+                            deep: '#8E4A55',
+                            charcoal: '#231F20',
+                            muted: '#6E6566',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FDF8F7; }
+        ::-webkit-scrollbar-thumb { background: #D8B4B8; }
+        ::-webkit-scrollbar-thumb:hover { background: #B76E79; }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tab-btn.active, .filter-btn.active {
+            color: #231F20;
+            border-bottom: 1.5px solid #B76E79;
+        }
+
+        /* Before/After Slider Styling */
+        .ba-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        .ba-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+        }
+        .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1.5px;
+            background: #FDF8F7;
+            cursor: ew-resize;
+            transform: translateX(-50%);
+        }
+        .ba-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            background: #FDF8F7;
+            color: #231F20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(35, 31, 32, 0.18);
+            font-size: 11px;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body class="bg-suri-cream text-suri-charcoal font-sans antialiased selection:bg-suri-petal selection:text-suri-charcoal">
+
+    <!-- NAVIGATION -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-500 bg-suri-cream/90 backdrop-blur-md border-b border-suri-petal/60">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <!-- Brand Wordmark -->
+            <a href="#" class="font-serif text-2xl md:text-3xl tracking-[0.18em] uppercase font-medium text-suri-charcoal">
+                Suri<span class="italic font-normal text-suri-mauve">salon</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center space-x-8 text-[11px] uppercase tracking-[0.22em] text-suri-muted">
+                <a href="#consultation" class="hover:text-suri-mauve transition-colors">Consultation</a>
+                <a href="#services" class="hover:text-suri-mauve transition-colors">Pricelist</a>
+                <a href="#transformation" class="hover:text-suri-mauve transition-colors">Results</a>
+                <a href="#testimonials" class="hover:text-suri-mauve transition-colors">Chronicles</a>
+                <a href="#stylists" class="hover:text-suri-mauve transition-colors">Artisans</a>
+                <a href="#contact" class="hover:text-suri-mauve transition-colors">Location</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center space-x-4">
+                <!-- Treatment Bag Trigger -->
+                <button onclick="toggleBagDrawer()" class="relative px-4 py-2.5 border border-suri-petal text-[11px] uppercase tracking-[0.18em] text-suri-charcoal hover:border-suri-mauve transition-colors flex items-center space-x-2">
+                    <span>Selection</span>
+                    <span id="bag-count" class="inline-flex items-center justify-center w-5 h-5 text-[10px] bg-suri-mauve text-white rounded-full">0</span>
+                </button>
+
+                <button onclick="openBookingModal()" class="hidden sm:inline-block px-6 py-2.5 bg-suri-charcoal text-suri-cream text-[11px] uppercase tracking-[0.18em] hover:bg-suri-mauve transition-colors duration-300">
+                    Reserve
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="lg:hidden text-suri-charcoal p-2" aria-label="Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.2" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-suri-cream border-b border-suri-petal px-6 py-6 space-y-4 text-xs uppercase tracking-[0.2em]">
+            <a href="#consultation" class="block text-suri-muted hover:text-suri-mauve">Bespoke Consultation</a>
+            <a href="#services" class="block text-suri-muted hover:text-suri-mauve">Treatment Pricelist</a>
+            <a href="#transformation" class="block text-suri-muted hover:text-suri-mauve">Transformation</a>
+            <a href="#testimonials" class="block text-suri-muted hover:text-suri-mauve">Client Chronicles</a>
+            <a href="#stylists" class="block text-suri-muted hover:text-suri-mauve">Artisans</a>
+            <a href="#contact" class="block text-suri-muted hover:text-suri-mauve">Location</a>
+            <button onclick="openBookingModal()" class="w-full py-3 bg-suri-charcoal text-suri-cream text-center uppercase tracking-[0.2em]">Reserve Appointment</button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 px-6 lg:px-12 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            
+            <div class="lg:col-span-6 space-y-8 fade-up">
+                <p class="text-[11px] uppercase tracking-[0.28em] text-suri-mauve font-medium">
+                    Suri Salon Spa • Private Beauty Atelier
+                </p>
+                <h1 class="font-serif text-5xl sm:text-6xl lg:text-[68px] leading-[1.08] font-normal text-suri-charcoal">
+                    Refined grace, <br>
+                    <span class="italic font-light text-suri-mauve">tailored</span> to your essence.
+                </h1>
+                <p class="text-suri-muted text-sm sm:text-base leading-relaxed max-w-md font-light">
+                    Suri Salon Spa menghadirkan rangkaian perawatan rambut, wajah, hingga relaksasi tubuh menyeluruh dengan sentuhan lembut, tenang, dan berkelas.
+                </p>
+                <div class="pt-2 flex flex-wrap items-center gap-6">
+                    <a href="#services" class="px-8 py-4 bg-suri-mauve text-white text-xs uppercase tracking-[0.2em] hover:bg-suri-deep transition-all duration-300">
+                        Explore Pricelist
+                    </a>
+                    <a href="#testimonials" class="text-xs uppercase tracking-[0.2em] text-suri-charcoal border-b border-suri-charcoal/40 pb-1 hover:border-suri-mauve hover:text-suri-mauve transition-colors">
+                        Client Stories
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 relative fade-up">
+                <div class="relative mx-auto max-w-md lg:max-w-none">
+                    <div class="absolute -inset-3 border border-suri-petal rounded-t-full pointer-events-none translate-x-2 translate-y-2"></div>
+                    <div class="overflow-hidden rounded-t-full aspect-[4/5] bg-suri-blush">
+                        <img 
+                            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Suri Salon Spa Interior & Styling" 
+                            class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-1000"
+                        >
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BESPOKE DIAGNOSTIC CONSULTATION -->
+    <section id="consultation" class="py-24 px-6 lg:px-12 bg-suri-blush/60 border-y border-suri-petal/70">
+        <div class="max-w-4xl mx-auto fade-up">
+            <div class="text-center space-y-3 mb-12">
+                <p class="text-[11px] uppercase tracking-[0.28em] text-suri-mauve">Bespoke Diagnostic</p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal">Temukan Ritual Perawatan Anda</h2>
+                <p class="text-suri-muted text-xs sm:text-sm max-w-lg mx-auto font-light">
+                    Jawab dua pertanyaan singkat untuk mendapatkan rekomendasi kombinasi perawatan dari menu Suri Salon Spa.
+                </p>
+            </div>
+
+            <div class="bg-suri-cream border border-suri-petal p-8 sm:p-12 shadow-sm">
+                <div id="quiz-container" class="space-y-8">
+                    <!-- Step 1 -->
+                    <div class="space-y-4">
+                        <p class="text-xs uppercase tracking-[0.2em] text-suri-mauve">01. Fokus Utama Perawatan</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="quiz-focus">
+                            <button type="button" onclick="selectQuizOption('focus', 'hair', this)" class="quiz-opt border border-suri-petal px-4 py-3.5 text-left text-xs hover:border-suri-mauve transition-colors">
+                                <span class="block font-medium text-suri-charcoal mb-1">Nutrisi & Kilau Rambut</span>
+                                <span class="text-[11px] text-suri-muted font-light">Perawatan kutikula, masker kolagen, atau hair spa</span>
+                            </button>
+                            <button type="button" onclick="selectQuizOption('focus', 'color', this)" class="quiz-opt border border-suri-petal px-4 py-3.5 text-left text-xs hover:border-suri-mauve transition-colors">
+                                <span class="block font-medium text-suri-charcoal mb-1">Warna & Tekstur</span>
+                                <span class="text-[11px] text-suri-muted font-light">Hair color, smoothing, laminating, atau perming</span>
+                            </button>
+                            <button type="button" onclick="selectQuizOption('focus', 'body', this)" class="quiz-opt border border-suri-petal px-4 py-3.5 text-left text-xs hover:border-suri-mauve transition-colors">
+                                <span class="block font-medium text-suri-charcoal mb-1">Wajah & Relaksasi Tubuh</span>
+                                <span class="text-[11px] text-suri-muted font-light">Facial, totok wajah, lulur, atau massage tubuh</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="space-y-4">
+                        <p class="text-xs uppercase tracking-[0.2em] text-suri-mauve">02. Durasi Waktu Luang Anda</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quiz-time">
+                            <button type="button" onclick="selectQuizOption('time', 'express', this)" class="quiz-opt border border-suri-petal px-4 py-3.5 text-left text-xs hover:border-suri-mauve transition-colors">
+                                <span class="block font-medium text-suri-charcoal mb-1">60 – 90 Menit</span>
+                                <span class="text-[11px] text-suri-muted font-light">Penyegaran cepat di sela aktivitas harian</span>
+                            </button>
+                            <button type="button" onclick="selectQuizOption('time', 'indulge', this)" class="quiz-opt border border-suri-petal px-4 py-3.5 text-left text-xs hover:border-suri-mauve transition-colors">
+                                <span class="block font-medium text-suri-charcoal mb-1">2 – 3.5 Jam</span>
+                                <span class="text-[11px] text-suri-muted font-light">Sesi perawatan menyeluruh dari ujung kepala hingga kaki</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button type="button" onclick="generateRecommendation()" class="px-8 py-3.5 bg-suri-charcoal text-suri-cream text-xs uppercase tracking-[0.2em] hover:bg-suri-mauve transition-colors">
+                            Lihat Rekomendasi Ritual
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Panel -->
+                <div id="quiz-result" class="hidden border-t border-suri-petal mt-8 pt-8 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.25em] text-suri-mauve">Kurasi Personal Untuk Anda</p>
+                            <h3 id="rec-title" class="font-serif text-3xl font-normal mt-1">Masker Collagen + Catok</h3>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <p id="rec-price" class="font-serif text-2xl text-suri-mauve">IDR 150K</p>
+                            <p id="rec-duration" class="text-[11px] text-suri-muted uppercase tracking-wider">Estimasi 90 Menit</p>
+                        </div>
+                    </div>
+                    <p id="rec-desc" class="text-xs sm:text-sm text-suri-muted leading-relaxed font-light"></p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button id="rec-add-btn" class="px-7 py-3.5 bg-suri-mauve text-white text-xs uppercase tracking-[0.2em] hover:bg-suri-deep transition-colors">
+                            Tambahkan ke Selection
+                        </button>
+                        <button onclick="resetQuiz()" class="px-6 py-3.5 border border-suri-petal text-xs uppercase tracking-[0.2em] text-suri-muted hover:text-suri-charcoal">
+                            Ulangi Konsultasi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CURATED PRICELIST & TREATMENT BUILDER -->
+    <section id="services" class="py-24 lg:py-32 px-6 lg:px-12">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="text-center space-y-4 mb-16 fade-up">
+                <p class="text-[11px] uppercase tracking-[0.28em] text-suri-mauve">Official Pricelist</p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal">Suri Salon Spa Menu</h2>
+                <p class="text-suri-muted text-sm max-w-lg mx-auto font-light">
+                    Pilih satu atau beberapa layanan untuk menyusun paket perawatan Anda dan melihat estimasi biaya secara otomatis.
+                </p>
+            </div>
+
+            <!-- Minimalist Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-6 sm:gap-12 border-b border-suri-petal mb-14 fade-up">
+                <button onclick="switchTab('hair')" id="tab-hair" class="tab-btn active pb-4 text-xs uppercase tracking-[0.22em] text-suri-muted hover:text-suri-charcoal transition-colors">
+                    Hair Cut & Care (8)
+                </button>
+                <button onclick="switchTab('color')" id="tab-color" class="tab-btn pb-4 text-xs uppercase tracking-[0.22em] text-suri-muted hover:text-suri-charcoal transition-colors">
+                    Color & Texture (4)
+                </button>
+                <button onclick="switchTab('spa')" id="tab-spa" class="tab-btn pb-4 text-xs uppercase tracking-[0.22em] text-suri-muted hover:text-suri-charcoal transition-colors">
+                    Facial, Body & Nail Spa (8)
+                </button>
+            </div>
+
+            <!-- Dynamic Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8 fade-up"></div>
+
+            <!-- Price Range Note -->
+            <p class="mt-10 text-[11px] text-suri-muted font-light italic text-center">
+                *Untuk layanan dengan rentang harga (Hair Color, Laminating, Smoothing, Perming), harga akhir menyesuaikan panjang dan ketebalan rambut saat sesi konsultasi.
+            </p>
+
+            <!-- Floating Summary Bar when items selected -->
+            <div id="inline-bag-banner" class="hidden mt-10 p-6 bg-suri-blush border border-suri-petal flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.24em] text-suri-mauve">Rangkaian Pilihan Anda</p>
+                    <p class="font-serif text-2xl text-suri-charcoal mt-0.5">
+                        <span id="banner-count">0</span> Layanan • Estimasi Mulai <span id="banner-total" class="text-suri-mauve">IDR 0</span>
+                    </p>
+                </div>
+                <button onclick="toggleBagDrawer()" class="px-8 py-3.5 bg-suri-charcoal text-suri-cream text-xs uppercase tracking-[0.2em] hover:bg-suri-mauve transition-colors">
+                    Review & Reservasi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEFORE / AFTER SILK TRANSFORMATION SLIDER -->
+    <section id="transformation" class="py-24 px-6 lg:px-12 bg-suri-blush/50 border-t border-suri-petal/60">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-5 space-y-6 fade-up">
+                <p class="text-[11px] uppercase tracking-[0.28em] text-suri-mauve">Visible Craftsmanship</p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal leading-tight">
+                    Smoothing & Hair Laminating Finish.
+                </h2>
+                <p class="text-suri-muted text-sm leading-relaxed font-light">
+                    Geser garis pembanding untuk melihat perubahan tekstur rambut sebelum dan sesudah perawatan pelurusan lembut maupun <em>Hair Laminating</em> di Suri Salon Spa.
+                </p>
+                <div class="pt-2 space-y-3 text-xs tracking-wider uppercase text-suri-charcoal/80">
+                    <div class="flex justify-between border-b border-suri-petal pb-2">
+                        <span>Hair Laminating</span>
+                        <span class="text-suri-mauve">IDR 150K – 250K</span>
+                    </div>
+                    <div class="flex justify-between border-b border-suri-petal pb-2">
+                        <span>Smoothing</span>
+                        <span class="text-suri-mauve">IDR 300K – 450K</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 fade-up">
+                <div id="ba-slider" class="ba-container aspect-[16/11] w-full border border-suri-petal shadow-sm">
+                    <img 
+                        src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1100&q=85" 
+                        alt="After Smoothing & Laminating" 
+                        class="w-full h-full object-cover"
+                    >
+                    <span class="absolute bottom-4 right-4 bg-suri-charcoal/75 text-suri-cream px-3 py-1 text-[10px] uppercase tracking-[0.2em]">After</span>
+
+                    <div id="ba-after-wrapper" class="ba-after">
+                        <img 
+                            src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1100&q=85" 
+                            alt="Before Treatment" 
+                            class="w-full h-full object-cover max-w-none"
+                            id="ba-before-img"
+                        >
+                        <span class="absolute bottom-4 left-4 bg-suri-cream/90 text-suri-charcoal px-3 py-1 text-[10px] uppercase tracking-[0.2em]">Before</span>
+                    </div>
+
+                    <div id="ba-handle" class="ba-handle">
+                        <div class="ba-circle font-serif italic">Slide</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CLIENT CHRONICLES & TESTIMONIAL GALLERY -->
+    <section id="testimonials" class="py-24 lg:py-32 px-6 lg:px-12 border-t border-suri-petal/60">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center space-y-4 mb-12 fade-up">
+                <p class="text-[11px] uppercase tracking-[0.28em] text-suri-mauve">Client Chronicles</p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal">Stories of Grace & Radiance</h2>
+                <p class="text-suri-muted text-sm max-w-xl mx-auto font-light">
+                    Potret dan kesan nyata para klien setelah merasakan rangkaian perawatan di Suri Salon Spa. Klik foto untuk melihat detail layanan.
+                </p>
+            </div>
+
+            <!-- Gallery Category Filter -->
+            <div class="flex flex-wrap justify-center gap-6 sm:gap-10 border-b border-suri-petal mb-14 fade-up">
+                <button onclick="filterTestimonials('all', this)" class="filter-btn active pb-3.5 text-xs uppercase tracking-[0.22em] text-suri-muted hover:text-suri-charcoal transition-colors">
+                    All Chronicles (8)
+                </button>
+                <button onclick="filterTestimonials('hair', this)" class="filter-btn pb-3.5 text-xs uppercase tracking-[0.22em] text-suri-muted hover:text-suri-charcoal transition-colors">
+                    Hair Cut & Care
+                </button>
+                <button onclick="filterTestimonials('color', this)" class="filter-btn pb-3.5 text-xs uppercase tracking-[0.22em] text-suri-muted hover:text-suri-charcoal transition-colors">
+                    Color & Smoothing
+                </button>
+                <button onclick="filterTestimonials('spa', this)" class="filter-btn pb-3.5 text-xs uppercase tracking-[0.22em] text-suri-muted hover:text-suri-charcoal transition-colors">
+                    Facial & Body Spa
+                </button>
+            </div>
+
+            <!-- Editorial Grid Gallery -->
+            <div id="testimonial-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 fade-up"></div>
+
+        </div>
+    </section>
+
+    <!-- ARTISANS / MASTER STYLISTS -->
+    <section id="stylists" class="py-24 px-6 lg:px-12 bg-suri-blush/40 border-t border-suri-petal/60">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center space-y-4 mb-16 fade-up">
+                <p class="text-[11px] uppercase tracking-[0.28em] text-suri-mauve">The Artisans</p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal">Senior Specialists</h2>
+                <p class="text-suri-muted text-sm max-w-md mx-auto font-light">
+                    Pilih spesialis favorit Anda untuk sesi konsultasi dan pengerjaan personal.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 fade-up">
+                <div class="group space-y-4">
+                    <div class="aspect-[3/4] overflow-hidden bg-suri-blush">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85" alt="Clarissa Wijaya" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex justify-between items-baseline pt-1">
+                        <div>
+                            <h3 class="font-serif text-2xl font-medium">Clarissa Wijaya</h3>
+                            <p class="text-[11px] uppercase tracking-[0.2em] text-suri-mauve">Creative Hair Director</p>
+                        </div>
+                        <button onclick="reserveWithStylist('Clarissa Wijaya')" class="text-[11px] uppercase tracking-[0.18em] border-b border-suri-charcoal/40 pb-0.5 hover:border-suri-mauve hover:text-suri-mauve">
+                            Select
+                        </button>
+                    </div>
+                </div>
+
+                <div class="group space-y-4">
+                    <div class="aspect-[3/4] overflow-hidden bg-suri-blush">
+                        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=700&q=85" alt="Nadia Kusuma" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex justify-between items-baseline pt-1">
+                        <div>
+                            <h3 class="font-serif text-2xl font-medium">Nadia Kusuma</h3>
+                            <p class="text-[11px] uppercase tracking-[0.2em] text-suri-mauve">Color & Smoothing Specialist</p>
+                        </div>
+                        <button onclick="reserveWithStylist('Nadia Kusuma')" class="text-[11px] uppercase tracking-[0.18em] border-b border-suri-charcoal/40 pb-0.5 hover:border-suri-mauve hover:text-suri-mauve">
+                            Select
+                        </button>
+                    </div>
+                </div>
+
+                <div class="group space-y-4">
+                    <div class="aspect-[3/4] overflow-hidden bg-suri-blush">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85" alt="Alina Pratama" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex justify-between items-baseline pt-1">
+                        <div>
+                            <h3 class="font-serif text-2xl font-medium">Alina Pratama</h3>
+                            <p class="text-[11px] uppercase tracking-[0.2em] text-suri-mauve">Holistic Spa & Facial Therapist</p>
+                        </div>
+                        <button onclick="reserveWithStylist('Alina Pratama')" class="text-[11px] uppercase tracking-[0.18em] border-b border-suri-charcoal/40 pb-0.5 hover:border-suri-mauve hover:text-suri-mauve">
+                            Select
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & LOCATION -->
+    <footer id="contact" class="bg-suri-charcoal text-suri-cream/90 pt-20 pb-12 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 pb-16 border-b border-white/10">
+            
+            <div class="space-y-4">
+                <div class="font-serif text-3xl tracking-[0.18em] uppercase">
+                    Suri<span class="italic font-normal text-suri-petal">salon</span>
+                </div>
+                <p class="text-xs text-suri-cream/60 leading-relaxed max-w-xs font-light">
+                    Suri Salon Spa — Destinasi perawatan rambut, wajah, dan relaksasi tubuh dengan sentuhan personal yang menenangkan.
+                </p>
+            </div>
+
+            <div class="space-y-3 text-xs tracking-wider">
+                <p class="uppercase tracking-[0.22em] text-suri-petal mb-4">Atelier & Hours</p>
+                <p class="text-suri-cream/80 font-light">Suri Salon Spa Private Studio</p>
+                <p class="text-suri-cream/60 pt-1 font-light">Selasa – Minggu: 09.00 – 20.00 WIB</p>
+                <p class="text-suri-cream/60 font-light">Senin: By Private Appointment</p>
+            </div>
+
+            <div class="space-y-4 text-xs tracking-wider">
+                <p class="uppercase tracking-[0.22em] text-suri-petal mb-4">Direct Concierge</p>
+                <p class="text-suri-cream/80 font-light">WhatsApp: +62 811-2447-497</p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <button onclick="openBookingModal()" class="px-6 py-3 bg-suri-mauve text-white uppercase tracking-[0.2em] hover:bg-suri-deep transition-all duration-300">
+                        Book Appointment
+                    </button>
+                    <a href="https://wa.me/628112447497" target="_blank" class="px-6 py-3 border border-suri-petal/40 text-suri-petal uppercase tracking-[0.2em] hover:border-suri-petal transition-all duration-300">
+                        Direct Chat
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] tracking-[0.18em] uppercase text-suri-cream/40">
+            <p>© 2026 Suri Salon Spa. All Rights Reserved.</p>
+            <div class="space-x-6 mt-4 sm:mt-0">
+                <a href="#" class="hover:text-suri-petal transition-colors">Instagram</a>
+                <a href="#" class="hover:text-suri-petal transition-colors">TikTok</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL FOR TESTIMONIAL DETAIL -->
+    <div id="testimonial-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-suri-charcoal/80 backdrop-blur-sm p-4">
+        <div class="bg-suri-cream border border-suri-petal max-w-3xl w-full grid grid-cols-1 md:grid-cols-12 overflow-hidden relative shadow-2xl">
+            <button onclick="closeLightbox()" class="absolute top-5 right-5 z-10 bg-suri-cream/90 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-suri-charcoal hover:text-suri-mauve border border-suri-petal">
+                Close
+            </button>
+
+            <div class="md:col-span-6 bg-suri-blush aspect-[4/5] md:aspect-auto">
+                <img id="lb-img" src="" alt="Client Portrait" class="w-full h-full object-cover">
+            </div>
+
+            <div class="md:col-span-6 p-8 sm:p-10 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <p id="lb-service" class="text-[10px] uppercase tracking-[0.25em] text-suri-mauve">Signature Treatment</p>
+                    <h3 id="lb-name" class="font-serif text-3xl font-normal text-suri-charcoal">Client Name</h3>
+                    <div class="w-10 h-[1px] bg-suri-petal"></div>
+                    <p id="lb-quote" class="font-serif italic text-xl leading-relaxed text-suri-charcoal/90">
+                        “Quote”
+                    </p>
+                    <p id="lb-note" class="text-xs text-suri-muted leading-relaxed font-light"></p>
+                </div>
+
+                <div class="pt-4 border-t border-suri-petal">
+                    <button id="lb-book-btn" class="w-full py-3.5 bg-suri-charcoal text-suri-cream text-xs uppercase tracking-[0.2em] hover:bg-suri-mauve transition-colors">
+                        Reserve This Treatment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE-OVER TREATMENT BAG DRAWER -->
+    <div id="bag-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleBagDrawer()" class="absolute inset-0 bg-suri-charcoal/50 backdrop-blur-xs"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-suri-cream border-l border-suri-petal p-8 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between border-b border-suri-petal pb-5">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-suri-mauve">Curated Selection</p>
+                        <h3 class="font-serif text-3xl font-normal">Your Treatment Bag</h3>
+                    </div>
+                    <button onclick="toggleBagDrawer()" class="text-xs uppercase tracking-widest text-suri-muted hover:text-suri-charcoal">Close</button>
+                </div>
+
+                <div id="bag-items-list" class="py-6 space-y-4 max-h-[55vh] overflow-y-auto">
+                    <p class="text-xs text-suri-muted font-light italic">Belum ada layanan yang dipilih.</p>
+                </div>
+            </div>
+
+            <div class="border-t border-suri-petal pt-6 space-y-5">
+                <div class="flex justify-between items-baseline">
+                    <span class="text-xs uppercase tracking-[0.2em] text-suri-muted">Estimasi Total</span>
+                    <span id="drawer-total" class="font-serif text-3xl text-suri-charcoal">IDR 0</span>
+                </div>
+                <p id="drawer-duration" class="text-[11px] text-suri-muted text-right">Total durasi estimasi: 0 menit</p>
+                <button onclick="proceedBagToBooking()" class="w-full py-4 bg-suri-mauve text-white text-xs uppercase tracking-[0.22em] hover:bg-suri-deep transition-colors">
+                    Lanjut ke Jadwal Reservasi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ELEGANT RESERVATION MODAL -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-suri-charcoal/60 backdrop-blur-sm p-4">
+        <div class="bg-suri-cream border border-suri-petal max-w-lg w-full p-8 sm:p-10 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+            <button onclick="closeBookingModal()" class="absolute top-6 right-6 text-suri-muted hover:text-suri-charcoal text-xs uppercase tracking-widest">
+                Close
+            </button>
+
+            <div class="space-y-2 mb-6">
+                <p class="text-[10px] uppercase tracking-[0.25em] text-suri-mauve">Private Reservation</p>
+                <h3 class="font-serif text-3xl font-normal">Suri Salon Spa Concierge</h3>
+            </div>
+
+            <form id="booking-form" onsubmit="submitWhatsAppBooking(event)" class="space-y-5 text-xs">
+                <div>
+                    <label class="block uppercase tracking-[0.15em] text-suri-muted mb-2">Nama Lengkap</label>
+                    <input type="text" id="client-name" required placeholder="Masukkan nama Anda" class="w-full bg-transparent border-b border-suri-petal py-2.5 focus:outline-none focus:border-suri-mauve text-suri-charcoal">
+                </div>
+
+                <div>
+                    <label class="block uppercase tracking-[0.15em] text-suri-muted mb-2">Rangkaian Layanan</label>
+                    <textarea id="client-service-summary" rows="2" required class="w-full bg-suri-blush/50 border border-suri-petal p-3 focus:outline-none focus:border-suri-mauve text-suri-charcoal leading-relaxed">Haircut + Catok Vitamin (IDR 60K)</textarea>
+                </div>
+
+                <div>
+                    <label class="block uppercase tracking-[0.15em] text-suri-muted mb-2">Pilihan Specialist</label>
+                    <select id="client-stylist" class="w-full bg-suri-cream border-b border-suri-petal py-2.5 focus:outline-none focus:border-suri-mauve text-suri-charcoal">
+                        <option value="Any Available Senior Stylist">Any Available Senior Stylist</option>
+                        <option value="Clarissa Wijaya (Creative Director)">Clarissa Wijaya — Creative Director</option>
+                        <option value="Nadia Kusuma (Color & Smoothing Specialist)">Nadia Kusuma — Color & Smoothing Specialist</option>
+                        <option value="Alina Pratama (Spa & Facial Therapist)">Alina Pratama — Spa & Facial Therapist</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block uppercase tracking-[0.15em] text-suri-muted mb-2">Tanggal</label>
+                        <input type="date" id="client-date" required class="w-full bg-transparent border-b border-suri-petal py-2.5 focus:outline-none focus:border-suri-mauve text-suri-charcoal">
+                    </div>
+                    <div>
+                        <label class="block uppercase tracking-[0.15em] text-suri-muted mb-2">Waktu</label>
+                        <select id="client-time" class="w-full bg-suri-cream border-b border-suri-petal py-2.5 focus:outline-none focus:border-suri-mauve text-suri-charcoal">
+                            <option value="09:30 WIB">09:30 WIB</option>
+                            <option value="11:30 WIB">11:30 WIB</option>
+                            <option value="14:00 WIB">14:00 WIB</option>
+                            <option value="16:30 WIB">16:30 WIB</option>
+                            <option value="18:30 WIB">18:30 WIB</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block uppercase tracking-[0.15em] text-suri-muted mb-2">Catatan Tambahan (Opsional)</label>
+                    <input type="text" id="client-notes" placeholder="Contoh: Panjang rambut sepunggung, alergi tertentu" class="w-full bg-transparent border-b border-suri-petal py-2.5 focus:outline-none focus:border-suri-mauve text-suri-charcoal">
+                </div>
+
+                <div class="pt-3">
+                    <button type="submit" class="w-full py-4 bg-suri-mauve text-white uppercase tracking-[0.22em] hover:bg-suri-deep transition-colors">
+                        Confirm via WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        const SALON_WHATSAPP = "628112447497";
+
+        // Official Suri Salon Spa Pricelist (20 Services)
+        const treatmentsData = {
+            hair: [
+                { id: 'haircut', name: 'Haircut + Catok Vitamin', price: 60000, priceDisplay: 'IDR 60K', duration: 60, desc: 'Potongan rambut presisi sesuai bentuk wajah lengkap dengan styling catok dan serum vitamin rambut.' },
+                { id: 'cuciblow', name: 'Cuci Blow', price: 60000, priceDisplay: 'IDR 60K', duration: 45, desc: 'Pencucian rambut menyegarkan disertai teknik blow-dry bervolume lembut dan tahan lama.' },
+                { id: 'cucicatok', name: 'Cuci Catok', price: 60000, priceDisplay: 'IDR 60K', duration: 45, desc: 'Pencucian rambut bersih dengan finishing catok lurus halus maupun gelombang ringan.' },
+                { id: 'curly', name: 'Curly Variasi', price: 70000, priceDisplay: 'IDR 70K', duration: 60, desc: 'Penataan gelombang ikal bervariasi untuk tampilan elegan di momen spesial maupun harian.' },
+                { id: 'creambath', name: 'Creambath + Catok', price: 80000, priceDisplay: 'IDR 80K', duration: 75, desc: 'Perawatan krim nutrisi kulit kepala dengan pijat relaksasi bahu dan kepala, diakhiri catok rapi.' },
+                { id: 'hairspa', name: 'Hair Spa + Catok', price: 100000, priceDisplay: 'IDR 100K', duration: 75, desc: 'Terapi hidrasi mendalam untuk mengembalikan kelembapan batang rambut kusam lengkap dengan catok.' },
+                { id: 'masker', name: 'Masker Rambut + Catok', price: 100000, priceDisplay: 'IDR 100K', duration: 75, desc: 'Perawatan masker intensif untuk memperkuat kutikula rambut rapuh dan mengurangi rambut bercabang.' },
+                { id: 'masker-collagen', name: 'Masker Collagen + Catok', price: 150000, priceDisplay: 'IDR 150K', duration: 90, desc: 'Formula kaya kolagen untuk mengembalikan elastisitas, kelembutan sutra, dan kilau sehat rambut.' }
+            ],
+            color: [
+                { id: 'laminating', name: 'Hair Laminating', price: 150000, priceDisplay: 'IDR 150K – 250K', duration: 120, desc: 'Pelapisan kilau pelindung batang rambut agar tampak berkilau sehat, halus, dan tidak mudah mengembang.' },
+                { id: 'perming', name: 'Perming', price: 100000, priceDisplay: 'IDR 100K – 200K', duration: 150, desc: 'Pengeritingan ikal lembut dan bervolume natural yang mudah diatur setiap hari.' },
+                { id: 'haircolor', name: 'Hair Color', price: 200000, priceDisplay: 'IDR 200K – 350K', duration: 150, desc: 'Pewarnaan rambut penuh dengan pilihan warna elegan dan formula yang menjaga kelembapan rambut.' },
+                { id: 'smoothing', name: 'Smoothing', price: 300000, priceDisplay: 'IDR 300K – 450K', duration: 180, desc: 'Pelurusan rambut halus bertekstur natural tanpa kesan kaku, menjadikan rambut jatuh lembut.' }
+            ],
+            spa: [
+                { id: 'totok', name: 'Totok Wajah', price: 50000, priceDisplay: 'IDR 50K', duration: 45, desc: 'Pijat titik akupresur wajah untuk melancarkan sirkulasi darah, meredakan ketegangan, dan menyegarkan aura.' },
+                { id: 'menicure', name: 'Menicure', price: 60000, priceDisplay: 'IDR 60K', duration: 45, desc: 'Perawatan kebersihan kuku tangan, kutikula, dan penghalusan kulit jari agar tampak rapi terawat.' },
+                { id: 'spav', name: 'Spa V', price: 60000, priceDisplay: 'IDR 60K', duration: 45, desc: 'Perawatan khusus area kewanitaan dengan uap rempah tradisional untuk kebersihan dan kesegaran optimal.' },
+                { id: 'massage-badan', name: 'Massage Badan', price: 100000, priceDisplay: 'IDR 100K', duration: 60, desc: 'Pijat relaksasi seluruh tubuh dengan minyak aromaterapi lembut untuk melepaskan lelah dan pegal.' },
+                { id: 'massage-baby', name: 'Massage Baby', price: 100000, priceDisplay: 'IDR 100K', duration: 45, desc: 'Sentuhan pijat lembut yang aman dan menenangkan untuk membantu kenyamanan serta kualitas tidur si kecil.' },
+                { id: 'menipedi', name: 'Meni Pedi', price: 130000, priceDisplay: 'IDR 130K', duration: 75, desc: 'Paket lengkap perawatan kuku tangan dan kaki secara menyeluruh untuk tampilan bersih menawan.' },
+                { id: 'facial', name: 'Facial Wajah', price: 150000, priceDisplay: 'IDR 150K', duration: 75, desc: 'Pembersihan mendalam pori wajah, eksfoliasi lembut, pijat wajah, dan masker hidrasi bercahaya.' },
+                { id: 'lulur', name: 'Lulur Badan', price: 150000, priceDisplay: 'IDR 150K', duration: 75, desc: 'Eksfoliasi tubuh dengan scrub tradisional untuk mengangkat sel kulit mati dan menghaluskan kulit.' }
+            ]
+        };
+
+        // 8 Client Testimonials Data mapped to Suri Salon Spa Services
+        const testimonialsData = [
+            {
+                id: 1,
+                category: 'color',
+                name: 'Anindita Larasati',
+                service: 'Smoothing & Hair Laminating',
+                image: 'assets/testimonials/testi-1.jpg',
+                quote: '“Rambut terasa jauh lebih lembut, jatuh natural, dan berkilau sehat setelah smoothing di sini.”',
+                note: 'Hasil pelurusan lembut dengan finishing kilau alami tanpa membuat ujung rambut kering.'
+            },
+            {
+                id: 2,
+                category: 'hair',
+                name: 'Valerie Santoso',
+                service: 'Haircut + Catok Vitamin',
+                image: 'assets/testimonials/testi-2.jpg',
+                quote: '“Potongannya sangat rapi mengikuti bentuk wajah, ditambah catok vitamin yang bikin rambut halus seharian.”',
+                note: 'Konsultasi potongan presisi lengkap dengan finishing styling dan vitamin rambut.'
+            },
+            {
+                id: 3,
+                category: 'color',
+                name: 'Meilani Tanuwijaya',
+                service: 'Hair Color & Masker Collagen',
+                image: 'assets/testimonials/testi-3.jpg',
+                quote: '“Warnanya keluar sangat elegan dan rambut tetap terasa lembut berkat tambahan masker collagen.”',
+                note: 'Pewarnaan menyeluruh dipadukan dengan nutrisi kolagen untuk menjaga elastisitas rambut.'
+            },
+            {
+                id: 4,
+                category: 'spa',
+                name: 'Keisha Maharani',
+                service: 'Facial Wajah & Totok Wajah',
+                image: 'assets/testimonials/testi-4.jpg',
+                quote: '“Pijat totok wajahnya benar-benar bikin rileks, kulit langsung terasa bersih, lembap, dan segar.”',
+                note: 'Kombinasi perawatan pembersihan wajah dan akupresur relaksasi.'
+            },
+            {
+                id: 5,
+                category: 'hair',
+                name: 'Gabriella Putri',
+                service: 'Hair Spa + Catok',
+                image: 'assets/testimonials/testi-5.jpg',
+                quote: '“Rambut yang tadinya kering kembali terasa halus dan wangi lembut. Pelayanannya ramah sekali.”',
+                note: 'Terapi nutrisi batang rambut dan pijat kepala yang menenangkan.'
+            },
+            {
+                id: 6,
+                category: 'hair',
+                name: 'Salsabila Amanda',
+                service: 'Curly Variasi & Cuci Blow',
+                image: 'assets/testimonials/testi-6.jpg',
+                quote: '“Hasil curly variasinya natural dan tahan lama untuk acara spesial, tidak kaku sama sekali.”',
+                note: 'Penataan gelombang bervolume lembut dengan perlindungan serum rambut.'
+            },
+            {
+                id: 7,
+                category: 'spa',
+                name: 'Natasha Gunawan',
+                service: 'Lulur Badan & Massage Badan',
+                image: 'assets/testimonials/testi-7.jpg',
+                quote: '“Badan terasa jauh lebih ringan dan kulit halus setelah lulur dan massage di Suri Salon Spa.”',
+                note: 'Perawatan relaksasi tubuh menyeluruh dalam suasana studio yang tenang.'
+            },
+            {
+                id: 8,
+                category: 'color',
+                name: 'Cynthia Kusumawardhani',
+                service: 'Hair Laminating & Creambath',
+                image: 'assets/testimonials/testi-8.jpg',
+                quote: '“Kilau rambut langsung terlihat sejak selesai perawatan, sangat puas dengan ketelitian timnya.”',
+                note: 'Pelapisan kilau rambut untuk tampilan sehat, lembut, dan mudah diatur.'
+            }
+        ];
+
+        // Render Testimonial Gallery
+        function renderTestimonials(filter = 'all') {
+            const grid = document.getElementById('testimonial-grid');
+            const filtered = filter === 'all' 
+                ? testimonialsData 
+                : testimonialsData.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map(item => `
+                <article onclick="openLightbox(${item.id})" class="group cursor-pointer bg-suri-cream border border-suri-petal/80 hover:border-suri-mauve transition-all duration-500 flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[4/5] overflow-hidden bg-suri-blush">
+                            <img 
+                                src="${item.image}" 
+                                alt="${item.name} - ${item.service}" 
+                                onerror="this.src='https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-suri-charcoal/0 group-hover:bg-suri-charcoal/20 transition-colors duration-500 flex items-end p-4">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-suri-cream/95 text-suri-charcoal px-3 py-1.5 text-[10px] uppercase tracking-[0.2em]">
+                                    View Story
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <p class="text-[10px] uppercase tracking-[0.22em] text-suri-mauve">${item.service}</p>
+                            <p class="font-serif italic text-lg leading-snug text-suri-charcoal/90">${item.quote}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-suri-petal/40">
+                        <span class="text-xs font-medium tracking-wide text-suri-charcoal">${item.name}</span>
+                        <span class="text-[10px] uppercase tracking-[0.18em] text-suri-muted">Verified</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterTestimonials(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnEl.classList.add('active');
+            renderTestimonials(category);
+        }
+
+        // Lightbox Controls
+        function openLightbox(id) {
+            const item = testimonialsData.find(t => t.id === id);
+            if (!item) return;
+
+            document.getElementById('lb-img').src = item.image;
+            document.getElementById('lb-service').textContent = item.service;
+            document.getElementById('lb-name').textContent = item.name;
+            document.getElementById('lb-quote').textContent = item.quote;
+            document.getElementById('lb-note').textContent = item.note;
+
+            document.getElementById('lb-book-btn').onclick = () => {
+                closeLightbox();
+                document.getElementById('client-service-summary').value = item.service;
+                openBookingModal();
+            };
+
+            const lb = document.getElementById('testimonial-lightbox');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('testimonial-lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        }
+
+        let selectedBag = [];
+        let activeCategory = 'hair';
+
+        function formatIDR(num) {
+            return 'IDR ' + (num / 1000).toLocaleString('id-ID') + 'K';
+        }
+
+        function renderMenu(category) {
+            const container = document.getElementById('menu-grid');
+            const items = treatmentsData[category];
+            container.innerHTML = items.map(item => {
+                const isSelected = selectedBag.some(b => b.id === item.id);
+                return `
+                    <div class="border-b border-suri-petal/80 pb-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-baseline gap-4 mb-2">
+                                <h3 class="font-serif text-2xl font-medium">${item.name}</h3>
+                                <span class="text-sm tracking-wider text-suri-mauve font-medium whitespace-nowrap">${item.priceDisplay}</span>
+                            </div>
+                            <p class="text-xs text-suri-muted leading-relaxed font-light mb-4">${item.desc}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-suri-muted">${item.duration} Mins</span>
+                            <button 
+                                onclick="toggleBagItem('${category}', '${item.id}')" 
+                                class="px-4 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors ${isSelected ? 'bg-suri-charcoal text-suri-cream' : 'border border-suri-petal text-suri-charcoal hover:border-suri-mauve'}"
+                            >
+                                ${isSelected ? 'Selected' : '+ Add to Ritual'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function switchTab(category) {
+            activeCategory = category;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('tab-' + category).classList.add('active');
+            renderMenu(category);
+        }
+
+        function toggleBagItem(category, id) {
+            const item = treatmentsData[category].find(i => i.id === id);
+            const idx = selectedBag.findIndex(b => b.id === id);
+            if (idx > -1) {
+                selectedBag.splice(idx, 1);
+            } else {
+                selectedBag.push(item);
+            }
+            updateBagUI();
+            renderMenu(activeCategory);
+        }
+
+        function addDirectItem(itemObj) {
+            if (!selectedBag.some(b => b.id === itemObj.id)) {
+                selectedBag.push(itemObj);
+                updateBagUI();
+                renderMenu(activeCategory);
+            }
+            toggleBagDrawer();
+        }
+
+        function updateBagUI() {
+            const count = selectedBag.length;
+            const totalPrice = selectedBag.reduce((sum, item) => sum + item.price, 0);
+            const totalDuration = selectedBag.reduce((sum, item) => sum + item.duration, 0);
+
+            document.getElementById('bag-count').textContent = count;
+            document.getElementById('banner-count').textContent = count;
+            document.getElementById('banner-total').textContent = count > 0 ? formatIDR(totalPrice) : 'IDR 0';
+            document.getElementById('drawer-total').textContent = count > 0 ? formatIDR(totalPrice) : 'IDR 0';
+            document.getElementById('drawer-duration').textContent = `Total durasi estimasi: ${totalDuration} menit`;
+
+            const banner = document.getElementById('inline-bag-banner');
+            if (count > 0) {
+                banner.classList.remove('hidden');
+                banner.classList.add('flex');
+            } else {
+                banner.classList.add('hidden');
+                banner.classList.remove('flex');
+            }
+
+            const listContainer = document.getElementById('bag-items-list');
+            if (count === 0) {
+                listContainer.innerHTML = `<p class="text-xs text-suri-muted font-light italic">Belum ada layanan yang dipilih.</p>`;
+            } else {
+                listContainer.innerHTML = selectedBag.map(item => `
+                    <div class="flex items-start justify-between border-b border-suri-petal/70 pb-3">
+                        <div>
+                            <p class="font-serif text-xl">${item.name}</p>
+                            <p class="text-[11px] text-suri-muted">${item.priceDisplay} • ${item.duration} mnt</p>
+                        </div>
+                        <button onclick="removeBagItem('${item.id}')" class="text-[10px] uppercase tracking-widest text-suri-mauve hover:text-suri-deep">Remove</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function removeBagItem(id) {
+            selectedBag = selectedBag.filter(item => item.id !== id);
+            updateBagUI();
+            renderMenu(activeCategory);
+        }
+
+        function toggleBagDrawer() {
+            document.getElementById('bag-drawer').classList.toggle('hidden');
+        }
+
+        function proceedBagToBooking() {
+            toggleBagDrawer();
+            if (selectedBag.length > 0) {
+                const total = selectedBag.reduce((s, i) => s + i.price, 0);
+                const names = selectedBag.map(i => `${i.name} (${i.priceDisplay})`).join(', ');
+                document.getElementById('client-service-summary').value = `${names} — Est. Mulai ${formatIDR(total)}`;
+            }
+            openBookingModal();
+        }
+
+        // Quiz Logic mapped to Suri Salon Spa Pricelist
+        const quizState = { focus: null, time: null };
+
+        function selectQuizOption(group, value, btnEl) {
+            quizState[group] = value;
+            btnEl.parentElement.querySelectorAll('.quiz-opt').forEach(el => {
+                el.classList.remove('border-suri-mauve', 'bg-suri-blush/50');
+                el.classList.add('border-suri-petal');
+            });
+            btnEl.classList.remove('border-suri-petal');
+            btnEl.classList.add('border-suri-mauve', 'bg-suri-blush/50');
+        }
+
+        function generateRecommendation() {
+            const focus = quizState.focus || 'hair';
+            const time = quizState.time || 'indulge';
+
+            let rec = {
+                id: 'masker-collagen',
+                name: 'Masker Collagen + Catok',
+                price: 150000,
+                priceDisplay: 'IDR 150K',
+                duration: 90,
+                desc: 'Perawatan masker kolagen intensif untuk mengembalikan kelembutan, kekuatan kutikula, dan kilau rambut lengkap dengan finishing catok rapi.'
+            };
+
+            if (focus === 'hair' && time === 'express') {
+                rec = {
+                    id: 'creambath',
+                    name: 'Creambath + Catok',
+                    price: 80000,
+                    priceDisplay: 'IDR 80K',
+                    duration: 75,
+                    desc: 'Penyegaran kulit kepala dan nutrisi rambut dengan pijat relaksasi ringan serta penataan catok rapi.'
+                };
+            } else if (focus === 'color') {
+                rec = time === 'express'
+                    ? { id: 'laminating', name: 'Hair Laminating', price: 150000, priceDisplay: 'IDR 150K – 250K', duration: 120, desc: 'Pelapisan kilau pelindung batang rambut agar tampak berkilau sehat dan halus tanpa mengubah warna dasar.' }
+                    : { id: 'smoothing', name: 'Smoothing / Hair Color', price: 300000, priceDisplay: 'IDR 300K – 450K', duration: 180, desc: 'Transformasi rambut lurus lembut natural atau pewarnaan penuh sesuai panjang rambut Anda.' };
+            } else if (focus === 'body') {
+                rec = time === 'express'
+                    ? { id: 'totok', name: 'Totok Wajah', price: 50000, priceDisplay: 'IDR 50K', duration: 45, desc: 'Terapi pijat titik akupresur wajah untuk meredakan lelah dan membuat wajah tampak segar bercahaya.' }
+                    : { id: 'facial-lulur', name: 'Facial Wajah + Lulur Badan', price: 300000, priceDisplay: 'IDR 300K', duration: 150, desc: 'Kombinasi lengkap pembersihan wajah mendalam (IDR 150K) dan eksfoliasi lulur seluruh tubuh (IDR 150K).' };
+            }
+
+            document.getElementById('rec-title').textContent = rec.name;
+            document.getElementById('rec-price').textContent = rec.priceDisplay;
+            document.getElementById('rec-duration').textContent = `Estimasi ${rec.duration} Menit`;
+            document.getElementById('rec-desc').textContent = rec.desc;
+
+            document.getElementById('rec-add-btn').onclick = () => addDirectItem(rec);
+            document.getElementById('quiz-result').classList.remove('hidden');
+        }
+
+        function resetQuiz() {
+            quizState.focus = null;
+            quizState.time = null;
+            document.querySelectorAll('.quiz-opt').forEach(el => {
+                el.classList.remove('border-suri-mauve', 'bg-suri-blush/50');
+                el.classList.add('border-suri-petal');
+            });
+            document.getElementById('quiz-result').classList.add('hidden');
+        }
+
+        // Before/After Slider Interaction
+        const slider = document.getElementById('ba-slider');
+        const afterWrapper = document.getElementById('ba-after-wrapper');
+        const beforeImg = document.getElementById('ba-before-img');
+        const handle = document.getElementById('ba-handle');
+        let isDragging = false;
+
+        function syncBeforeImgWidth() {
+            if (slider && beforeImg) {
+                beforeImg.style.width = slider.offsetWidth + 'px';
+            }
+        }
+        window.addEventListener('resize', syncBeforeImgWidth);
+        window.addEventListener('load', syncBeforeImgWidth);
+
+        function moveSlider(clientX) {
+            const rect = slider.getBoundingClientRect();
+            let pos = ((clientX - rect.left) / rect.width) * 100;
+            pos = Math.max(5, Math.min(95, pos));
+            afterWrapper.style.width = pos + '%';
+            handle.style.left = pos + '%';
+        }
+
+        slider.addEventListener('mousedown', () => isDragging = true);
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', (e) => {
+            if (isDragging) moveSlider(e.clientX);
+        });
+
+        slider.addEventListener('touchstart', () => isDragging = true);
+        window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchmove', (e) => {
+            if (isDragging && e.touches[0]) moveSlider(e.touches[0].clientX);
+        });
+
+        // Stylist Direct Selection
+        function reserveWithStylist(stylistName) {
+            const select = document.getElementById('client-stylist');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value.includes(stylistName)) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            openBookingModal();
+        }
+
+        // Modal Controls & WhatsApp Submission
+        const modal = document.getElementById('booking-modal');
+        function openBookingModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeBookingModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitWhatsAppBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value;
+            const services = document.getElementById('client-service-summary').value;
+            const stylist = document.getElementById('client-stylist').value;
+            const date = document.getElementById('client-date').value;
+            const time = document.getElementById('client-time').value;
+            const notes = document.getElementById('client-notes').value || '-';
+
+            const text = `Halo Suri Salon Spa,%0A%0ASaya ingin melakukan reservasi perawatan:%0A• Nama: ${encodeURIComponent(name)}%0A• Layanan: ${encodeURIComponent(services)}%0A• Specialist: ${encodeURIComponent(stylist)}%0A• Tanggal: ${encodeURIComponent(date)}%0A• Waktu: ${encodeURIComponent(time)}%0A• Catatan: ${encodeURIComponent(notes)}%0A%0AMohon konfirmasi ketersediaan jadwal. Terima kasih.`;
+
+            window.open(`https://wa.me/${SALON_WHATSAPP}?text=${text}`, '_blank');
+            closeBookingModal();
+        }
+
+        // Mobile Menu & Scroll Reveal
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Initial Renders
+        renderMenu('hair');
+        renderTestimonials('all');
+    </script>
+</body>
+</html>
